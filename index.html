@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#174c32">
+    <title>AgriAR - Pengenalan Alat Pertanian 3D</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Model Viewer -->
+    <script type="module"
+        src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js">
+    </script>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- QR scanner dan pembuat QR Code -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo">
+            <i class="fa-solid fa-leaf"></i>
+            Agri<span>AR</span>
+        </a>
+
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#alat">Alat Pertanian</a>
+            <a href="#scanner">Scan QR</a>
+            <a href="#qrCodes">QR Tiap Alat</a>
+            <a href="#tentang">Tentang</a>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-label">
+                <i class="fa-solid fa-seedling"></i>
+                DIGITAL AGRICULTURE EDUCATION
+            </span>
+
+            <h1>
+                Kenali Alat Pertanian
+                <span>Melalui Teknologi 3D & AR</span>
+            </h1>
+
+            <p>
+                Pelajari berbagai alat pertanian dengan pengalaman
+                interaktif. Lihat bentuk, fungsi, dan cara penggunaan
+                alat melalui teknologi Augmented Reality.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#alat" class="btn-primary">
+                    Mulai Belajar
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="#tentang" class="btn-outline">
+                    Tentang AgriAR
+                </a>
+            </div>
+
+            <div class="hero-info">
+                <div>
+                    <strong>05</strong>
+                    <span>Alat Pertanian</span>
+                </div>
+                <div>
+                    <strong>3D</strong>
+                    <span>Visual Interaktif</span>
+                </div>
+                <div>
+                    <strong>AR</strong>
+                    <span>Teknologi Modern</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="hero-image-overlay">
+                <i class="fa-solid fa-wheat-awn"></i>
+                <h3>Explore Agriculture</h3>
+                <p>Learn • Explore • Experience</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- KEUNGGULAN -->
+    <section class="features">
+        <div class="feature">
+            <i class="fa-solid fa-cube"></i>
+            <h3>Model 3D</h3>
+            <p>Lihat objek dari berbagai sudut.</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-camera"></i>
+            <h3>Augmented Reality</h3>
+            <p>Tempatkan objek virtual di dunia nyata.</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>Materi Edukasi</h3>
+            <p>Pelajari fungsi dan cara penggunaan alat.</p>
+        </div>
+    </section>
+
+
+    <!-- PEMINDAI QR -->
+    <section class="scanner-section section" id="scanner">
+        <div class="section-heading">
+            <span>SCAN & EXPLORE</span>
+            <h2>Pindai QR Code Alat Pertanian</h2>
+            <p>Pindai QR Code menggunakan kamera HP untuk membuka model 3D alat yang sesuai.</p>
+        </div>
+        <div class="scanner-container">
+            <div class="scanner-panel">
+                <div id="qr-reader" aria-label="Area kamera pemindai QR"></div>
+                <div class="scanner-actions">
+                    <button type="button" class="btn-primary" id="startScanner">
+                        <i class="fa-solid fa-camera"></i> Mulai Scan QR
+                    </button>
+                    <button type="button" class="control-btn" id="stopScanner" disabled>
+                        <i class="fa-solid fa-stop"></i> Hentikan Kamera
+                    </button>
+                </div>
+                <p class="scanner-status" id="scannerStatus" role="status">Tekan Mulai Scan QR untuk mengaktifkan kamera.</p>
+            </div>
+            <div class="scanner-instructions">
+                <h3><i class="fa-solid fa-circle-info"></i> Cara menggunakan</h3>
+                <ol>
+                    <li>Izinkan akses kamera ketika diminta browser.</li>
+                    <li>Arahkan kamera ke QR Code salah satu alat AgriAR.</li>
+                    <li>Website akan mengenali alat dan membuka model 3D-nya.</li>
+                    <li>Tekan tombol <b>Lihat dalam AR</b> pada model untuk menempatkannya di lingkungan nyata.</li>
+                </ol>
+                <p class="scanner-note">Catatan: akses kamera memerlukan koneksi HTTPS (misalnya GitHub Pages) atau localhost. Untuk pengalaman AR, gunakan HP dan browser yang mendukung fitur AR.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QR CODE MASING-MASING ALAT -->
+    <section class="qr-codes-section section" id="qrCodes">
+        <div class="section-heading">
+            <span>QR CODE COLLECTION</span>
+            <h2>QR Code Setiap Alat</h2>
+            <p>Setiap QR Code memiliki tautan khusus yang membuka model 3D alat terkait.</p>
+        </div>
+        <div class="qr-grid" id="qrGrid"></div>
+    </section>
+
+    <!-- KATALOG -->
+    <section class="catalog section" id="alat">
+        <div class="section-heading">
+            <span>KENALI ALAT PERTANIAN</span>
+            <h2>Jelajahi Koleksi Alat</h2>
+            <p>
+                Pilih alat pertanian yang ingin kamu pelajari,
+                kemudian lihat model 3D dan coba fitur AR.
+            </p>
+        </div>
+
+        <div class="tool-grid" id="toolGrid">
+
+            <!-- KARTU DIISI OTOMATIS JAVASCRIPT -->
+
+        </div>
+    </section>
+
+
+    <!-- DETAIL DAN VIEWER 3D -->
+    <section class="viewer-section section" id="viewerSection">
+
+        <div class="section-heading">
+            <span>INTERACTIVE 3D EXPERIENCE</span>
+            <h2>Jelajahi Objek 3D</h2>
+            <p>
+                Putar, perbesar, perkecil, dan tampilkan alat
+                pertanian menggunakan teknologi Augmented Reality.
+            </p>
+        </div>
+
+        <div class="viewer-container">
+
+            <div class="viewer-box">
+
+                <div class="viewer-top">
+                    <span class="viewer-tag">
+                        <i class="fa-solid fa-cube"></i>
+                        3D MODEL VIEWER
+                    </span>
+
+                    <span id="modelStatus" class="status">
+                        Memuat model...
+                    </span>
+                </div>
+
+                <model-viewer
+                    id="modelViewer"
+                    src=""
+                    alt="Model 3D alat pertanian"
+                    camera-controls
+                    auto-rotate
+                    rotation-per-second="25deg"
+                    shadow-intensity="1"
+                    exposure="1"
+                    environment-image="neutral"
+                    interaction-prompt="auto"
+                    ar
+                    ar-modes="scene-viewer webxr quick-look"
+                    ar-scale="auto"
+                    scale="1 1 1"
+                    camera-orbit="0deg 75deg 105%"
+                    field-of-view="30deg">
+
+                    <div slot="poster" class="model-poster">
+                        <i class="fa-solid fa-cube"></i>
+                        <p>Menyiapkan model 3D...</p>
+                    </div>
+
+                    <button slot="ar-button" class="ar-button">
+                        <i class="fa-solid fa-camera"></i>
+                        Lihat dalam AR
+                    </button>
+
+                </model-viewer>
+
+                <div class="viewer-controls">
+                    <button id="resetView" class="control-btn">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Reset Tampilan
+                    </button>
+
+                    <button id="rotateToggle" class="control-btn">
+                        <i class="fa-solid fa-pause"></i>
+                        Hentikan Putaran
+                    </button>
+                </div>
+
+                <div class="scale-control">
+                    <label for="scaleSlider">
+                        <i class="fa-solid fa-expand"></i>
+                        Ukuran Objek
+                    </label>
+
+                    <input
+                        type="range"
+                        id="scaleSlider"
+                        min="0.5"
+                        max="2"
+                        step="0.1"
+                        value="1">
+
+                    <span id="scaleValue">1.0x</span>
+                </div>
+
+                <p class="viewer-hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Gunakan mouse atau sentuhan untuk memutar dan
+                    zoom objek. Dalam AR, ikuti petunjuk perangkat
+                    untuk menempatkan objek.
+                </p>
+
+            </div>
+
+
+            <!-- INFORMASI ALAT -->
+            <div class="tool-information">
+
+                <span class="info-label">INFORMASI ALAT</span>
+
+                <h2 id="toolName">Pilih Alat Pertanian</h2>
+
+                <p id="toolDescription">
+                    Pilih salah satu alat pertanian dari katalog
+                    untuk melihat informasi lengkap.
+                </p>
+
+                <div class="info-divider"></div>
+
+                <h3>
+                    <i class="fa-solid fa-gears"></i>
+                    Fungsi Alat
+                </h3>
+
+                <p id="toolFunction">
+                    Informasi fungsi alat akan ditampilkan di sini.
+                </p>
+
+                <h3>
+                    <i class="fa-solid fa-list-ol"></i>
+                    Cara Penggunaan
+                </h3>
+
+                <ol id="toolSteps">
+                    <li>Pilih alat dari katalog.</li>
+                    <li>Pelajari informasi alat.</li>
+                    <li>Amati objek menggunakan viewer 3D.</li>
+                </ol>
+
+                <div class="ar-note">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <div>
+                        <strong>Pengalaman Augmented Reality</strong>
+                        <p>
+                            Gunakan smartphone yang kompatibel untuk
+                            melihat objek 3D di lingkungan nyata.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- TENTANG -->
+    <section class="about section" id="tentang">
+
+        <div class="about-icon">
+            <i class="fa-solid fa-seedling"></i>
+        </div>
+
+        <div class="about-content">
+            <span>TENTANG KAMI</span>
+            <h2>Mengenal Pertanian dengan Teknologi</h2>
+
+            <p>
+                AgriAR merupakan website edukasi yang dirancang
+                untuk membantu pengguna mengenal berbagai alat
+                pertanian melalui teknologi Augmented Reality
+                dan visualisasi objek 3D.
+            </p>
+
+            <p>
+                Dengan AgriAR, proses pembelajaran menjadi lebih
+                interaktif karena pengguna dapat mengamati objek,
+                memahami fungsi, serta mempelajari cara penggunaan
+                alat pertanian secara digital.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#home" class="logo footer-logo">
+            <i class="fa-solid fa-leaf"></i>
+            Agri<span>AR</span>
+        </a>
+
+        <p>
+            Media Edukasi Pengenalan Alat Pertanian Berbasis 3D & AR.
+        </p>
+
+        <p class="copyright">
+            © 2026 AgriAR. All Rights Reserved.
+        </p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
